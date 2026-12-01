@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rimer London - music for you</title>
+<title>Rimer London / portfolio</title>
 <style>
   @font-face {
     font-family: 'AlteHaasGrotesk';
@@ -55,7 +55,7 @@
   .dark-toggle svg {
     width: 20px;
     height: 20px;
-    fill: currentColor;
+    fill: none;
   }
 
   /* ── Header ── */
@@ -187,6 +187,12 @@
     .grid {
       gap: 24px;
       padding: 80px 60px 60px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

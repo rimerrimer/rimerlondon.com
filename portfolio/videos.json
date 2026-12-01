@@ -1,11 +1,9 @@
 [
-        
     {
-        "file": "La Pierre - Xelius.mp4",
-        "title": "La Pierre - Xelius",
+        "file": "Nike x Parra.mp4",
+        "title": "Nike Parra air",
         "info": "commercial"
     },
-    
     {
         "file": "3 kwartjes reel.mp4",
         "title": "3 Kwartjes",
@@ -15,11 +13,6 @@
         "file": "Damen - We get it.mp4",
         "title": "Damen - We get it",
         "info": "brand movie"
-    },
-    {
-        "file": "Nike x Parra.mp4",
-        "title": "Nike Parra air",
-        "info": "commercial"
     },
     {
         "file": "MG - MG4.mp4",
@@ -36,22 +29,29 @@
         "title": "Patta x Dekmantel - What a world",
         "info": "epic festival merch promo"
     },
-    
-      {
+    {
         "file": "Artis - 1000 kleuren.mp4",
         "title": "Artis - 1000 kleuren",
         "info": "commercial"
     },
-    
     {
         "file": "Pearle.mp4",
         "title": "Pearle",
         "info": "commercial"
     },
-
+    {
+        "file": "La Pierre - Xelius.mp4",
+        "title": "La Pierre - Xelius",
+        "info": "commercial"
+    },
     {
         "file": "Fatboy.mp4",
         "title": "Fatboy",
+        "info": "commercial"
+    },
+    {
+        "file": "Sire - Repareren.mp4",
+        "title": "Sire - Repareren",
         "info": "commercial"
     },
     {
@@ -59,25 +59,17 @@
         "title": "LUX - bmx scene",
         "info": "short film by Bregt Verhagen"
     },
-
     {
         "file": "grof geld.mp4",
         "title": "Grof Geld",
         "info": "podcast leader"
     },
-    
-    {
-        "file": "mercedesFW reel.mp4",
-        "title": "Mercedes fashion week",
-        "info": "commercial demo"
-    },
-    
     {
         "file": "Here comes the summer 15s.mp4",
         "title": "Here Comes The Summer promo",
         "info": "music festival promo by Ewoudt Boonstra"
     },
-     {
+    {
         "file": "ASA Hero.mp4",
         "title": "ASA - Wat voor jou werkt",
         "info": "commercial"
@@ -87,17 +79,6 @@
         "title": "Niflheim closing scene",
         "info": "short film concept by Aaron"
     },
-    {
-        "file": "Six Minute Stories showreel.mp4",
-        "title": "Six Minute Stories",
-        "info": "commercial"
-    },
-    {
-        "file": "Sire - Repareren.mp4",
-        "title": "Sire - Repareren",
-        "info": "commercial"
-    },
-    
     {
         "file": "Artis Micropia.mp4",
         "title": "Artis Micropia",
