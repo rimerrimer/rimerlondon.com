@@ -102,17 +102,6 @@
   .controls button svg { width: 34px; height: 34px; display: block; }
   #skipBtn { opacity: 0; pointer-events: none; transition: opacity 1.5s ease, color .3s, text-shadow .3s; }
   #skipBtn.show { opacity: 1; pointer-events: auto; }
-  .controls button::after {
-    content: attr(data-label);
-    position: absolute; left: 50%; top: calc(100% + 6px);
-    transform: translateX(-50%);
-    background: rgba(10,0,20,.35); border: 1px solid rgba(242,244,232,.10);
-    padding: 3px 8px; font-family: system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 400; letter-spacing: .02em;
-    color: rgba(242,244,232,.55); white-space: nowrap;
-    opacity: 0; pointer-events: none;
-    transition: opacity .35s ease;
-  }
-  .controls button:hover::after, .controls button:focus-visible::after { opacity: .9; }
 
   #startGate { /* click disc over the spiral's centre: click toggles start/stop */
     position: fixed; left: 50%; top: 50%;
@@ -167,13 +156,14 @@
 </nav>
 
 <div class="controls">
-  <button id="skipBtn" type="button" aria-label="Skip to next track" data-label="next 🎷"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l8 7-8 7V5z" fill="currentColor"/><rect x="16.5" y="5" width="2.8" height="14" fill="currentColor"/></svg></button>
+  <button id="skipBtn" type="button" aria-label="Skip to next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l8 7-8 7V5z" fill="currentColor"/><rect x="16.5" y="5" width="2.8" height="14" fill="currentColor"/></svg></button>
 </div>
 <audio id="au" preload="auto"></audio>
 <script>
   // shuffled rotation, shared with the module via window.__queue (everything in au/, URLs encoded)
+  // 3.m4a dropped. 1.m4a always opens; the rest shuffle after it.
   const __TRACKS = [
-    'au/1.m4a', 'au/2.1.m4a', 'au/3.m4a', 'au/4.m4a',
+    'au/1.m4a', 'au/2.1.m4a', 'au/4.m4a',
     'au/bad%20sleep%231.m4a', 'au/BDBDBD.m4a', 'au/amb%20jv880%20pooha%2026aug23.mp3'
   ];
   function __shuffle(a) {
@@ -182,17 +172,10 @@
       [a[i], a[j]] = [a[j], a[i]];
     }
   }
-  let __first = true;
-  try { __first = !localStorage.getItem('rl-au-visited'); } catch (e) {}
-  if (__first) { // very first visit: open with 1.m4a, shuffle the rest after it
-    window.__queue = __TRACKS.filter(t => t !== 'au/1.m4a');
-    __shuffle(window.__queue);
-    window.__queue.unshift('au/1.m4a');
-    try { localStorage.setItem('rl-au-visited', '1'); } catch (e) {}
-  } else {
-    window.__queue = __TRACKS.slice();
-    __shuffle(window.__queue);
-  }
+  // always open with 1.m4a, shuffle the rest after it
+  window.__queue = __TRACKS.filter(t => t !== 'au/1.m4a');
+  __shuffle(window.__queue);
+  window.__queue.unshift('au/1.m4a');
   const __au = document.getElementById('au');
   __au.src = window.__queue[0]; // preloaded; playback starts on the CLICK gate (no autoplay)
 </script>
@@ -231,14 +214,40 @@ camera.position.set(0, 0, 0);
 const tunnel = new THREE.Group();
 scene.add(tunnel);
 
-/* ---------- neon rings spiralling into the distance ---------- */
+/* ---------- particle rings spiralling into the distance (tiny dust, diffuse) ---------- */
 const RINGS = 90;
+const RING_P = 320; // tiny particles per ring (dense enough to read while staying diffuse)
 const rings = [];
-const ringGeo = new THREE.TorusGeometry(7.5, 0.07, 8, 72);
 const col = new THREE.Color();
+// soft round dot for the ring dust (same feel as the star dots)
+const ringDot = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.3, 'rgba(255,255,255,.7)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) * 1.6; } // ~normal, std ~0.8
 for (let i = 0; i < RINGS; i++) {
   col.setHSL((i * 0.045) % 1, 1, 0.62);
-  const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: col.clone(), transparent: true, opacity: 0.85 }));
+  const pos = new Float32Array(RING_P * 3), clr = new Float32Array(RING_P * 3);
+  for (let j = 0; j < RING_P; j++) {
+    const a = (j / RING_P) * Math.PI * 2 + gauss() * 0.05;
+    const off = gauss() * 0.55;          // diffuse spread around the band
+    const r = 7.5 + off;
+    const melt = Math.exp(-(off * off) / 0.45); // dimmer away from centre = melts into bg
+    pos[j * 3] = Math.cos(a) * r;
+    pos[j * 3 + 1] = Math.sin(a) * r;
+    pos[j * 3 + 2] = gauss() * 0.35;
+    clr[j * 3] = col.r * melt; clr[j * 3 + 1] = col.g * melt; clr[j * 3 + 2] = col.b * melt;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(clr, 3));
+  const m = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.11, map: ringDot, vertexColors: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
   m.position.z = 4 - (i / RINGS) * SPAN;
   m.rotation.z = i * 0.42;
   m.userData.spin = 0.1 + (i % 5) * 0.03;
@@ -461,7 +470,7 @@ function shuffled(a) {
 let queue = (window.__queue && window.__queue.length) ? window.__queue.slice() : ['au/1.m4a'];
 let qi = 0; // queue[0] is already set + playing from the inline script
 
-// Skip crossfade: new track in (~3s), previous out over ~40s.
+// Skip crossfade: new track in (~1.5s), previous out over ~12s.
 const fadingOut = new Set();
 const fadeTimers = new Map();
 function fadeTo(el, target, ms, done) {
@@ -486,8 +495,8 @@ function nextTrack(manual) {
     incoming.src = file;
     incoming.volume = 0;
     incoming.play().catch(() => {});
-    fadeTo(incoming, 1, 3000);
-    fadeTo(old, 0, 25000, () => { old.pause(); old.removeAttribute('src'); old.load(); fadingOut.delete(old); });
+    fadeTo(incoming, 1, 1500);
+    fadeTo(old, 0, 12000, () => { old.pause(); old.removeAttribute('src'); old.load(); fadingOut.delete(old); });
     cur = incoming; spare = old;
   } else {
     cur.src = file;
