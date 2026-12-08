@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rimer London / portfolio</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rimer London — selected works">
+<meta property="og:description" content="Video and sound works by Rimer London.">
+<meta property="og:image" content="https://rimerlondon.com/RLbg.jpg">
+<meta property="og:url" content="https://rimerlondon.com/portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rimer London — selected works">
+<meta name="twitter:description" content="Video and sound works by Rimer London.">
+<meta name="twitter:image" content="https://rimerlondon.com/RLbg.jpg">
 <style>
   @font-face {
     font-family: 'AlteHaasGrotesk';
@@ -11,7 +20,6 @@
     font-weight: 400;
     font-style: normal;
   }
-<link href="https://fonts.googleapis.com/css2?family=Caveat&display=swap" rel="stylesheet">
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -78,11 +86,14 @@
     display: block;
   }
 
-  .tagline {
-  	font-family: 'Caveat', cursive;
-    font-size: 15px;
+  .works-title {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.3;
     color: var(--muted);
-    letter-spacing: 0.1em;
+    padding: 10px 24px 0 40px;
+    margin: 0;
   }
 
   nav { display: flex; gap: 20px; align-items: center; }
@@ -166,9 +177,8 @@
     .name img {
       height: 60px;
     }
-    .tagline {
-      font-size: 12px;
-      padding-left: 3px;
+    .works-title {
+      padding: 12px 60px 0 76px;
     }
     nav { gap: 32px; }
     nav a { font-size: 16px; }
@@ -179,14 +189,14 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 16px;
-    padding: 40px 24px 40px;
+    padding: 28px 24px 40px;
     transition: opacity 0.8s ease, transform 0.8s ease;
   }
 
   @media (min-width: 600px) {
     .grid {
       gap: 24px;
-      padding: 80px 60px 60px;
+      padding: 40px 60px 60px;
     }
   }
 
@@ -380,7 +390,6 @@
 <header>
   <div class="name">
     <img src="rimerlondon_logo.svg" alt="Rimer London">
-    <span class="tagline">selected works</span>
   </div>
   <nav>
     <button class="contact-btn" id="contactBtn">contact</button>
@@ -390,6 +399,7 @@
   </nav>
 </header>
 
+<h1 class="works-title">selected works</h1>
 <div class="grid" id="grid"></div>
 <div class="status" id="status">Loading…</div>
 
